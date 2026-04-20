@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-jose
+python-dotenv
+twilio
+resend
+scikit-learn
+pandas
+numpy
+joblib

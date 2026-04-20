@@ -1,0 +1,5 @@
+doctor_id,patient_name,appointment_date,status
+1,John Doe,2026-03-12,Completed
+1,Mary Smith,2026-03-12,Completed
+1,David Lee,2026-03-12,No-show
+1,Sarah Brown,2026-03-12,Completed
