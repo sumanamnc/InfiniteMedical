@@ -1,6 +1,6 @@
 from datetime import datetime
 from app.db.session import SessionLocal
-from app.models.followup import FollowUp
+from app.models.followup import FollowUpTemplate
 from app.services.notification_service import send_reminder
 
 

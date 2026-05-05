@@ -1,80 +1,80 @@
+const dates = ["Jan","Feb","Mar","Apr","May"]
 
-// -----------------------------
-// Doctor Analytics Metrics
-// -----------------------------
+const weightData = [70,72,71,73,74]
+const systolic = [120,130,128,135,132]
+const diastolic = [80,85,82,88,84]
+const glucose = [95,110,105,100,98]
 
-fetch("http://127.0.0.1:8000/doctor/1/analytics")
-.then(response => response.json())
-.then(data => {
-
-document.getElementById("patientLoad").innerText =
-data.patient_load_today
-
-document.getElementById("noShowRate").innerText =
-data.no_show_rate.toFixed(1)
-
-document.getElementById("avgDuration").innerText =
-data.avg_visit_duration.toFixed(1)
-
-})
-
-// -----------------------------
-// Outcome Trends Chart
-// -----------------------------
-
-fetch("http://127.0.0.1:8000/doctor/1/outcome-trends")
-.then(response => response.json())
-.then(data => {
-
-new Chart(document.getElementById("outcomeChart"),{
+new Chart(document.getElementById("weightChart"),{
 
 type:"line",
 
 data:{
-labels:data.dates,
+labels:dates,
 datasets:[{
-
-label:"Outcome Score",
-data:data.scores,
-borderColor:"green",
-backgroundColor:"rgba(0,200,0,0.2)",
+label:"Weight (kg)",
+data:weightData,
+borderColor:"blue",
+backgroundColor:"rgba(0,0,255,0.1)",
 fill:true,
 tension:0.4
-
 }]
-
 },
 
 options:{
-scales:{
-y:{
-beginAtZero:true
+plugins:{
+annotation:{
+annotations:{
+normalRange:{
+type:"box",
+yMin:50,
+yMax:80,
+backgroundColor:"rgba(0,255,0,0.1)"
 }
 }
 }
+}
+}
 
 })
 
+new Chart(document.getElementById("bpChart"),{
+
+type:"line",
+
+data:{
+labels:dates,
+datasets:[
+{
+label:"Systolic",
+data:systolic,
+borderColor:"red",
+tension:0.4
+},
+{
+label:"Diastolic",
+data:diastolic,
+borderColor:"green",
+tension:0.4
+}
+]
+}
+
 })
 
-// -----------------------------
-// Doctor Schedule
-// -----------------------------
+new Chart(document.getElementById("labChart"),{
 
-fetch("http://127.0.0.1:8000/doctor/1/schedule")
-.then(response => response.json())
-.then(data => {
+type:"line",
 
-const scheduleList = document.getElementById("schedule")
-
-data.forEach(item => {
-
-const li = document.createElement("li")
-
-li.innerText = item.time + " - " + item.patient
-
-scheduleList.appendChild(li)
+data:{
+labels:dates,
+datasets:[{
+label:"Glucose",
+data:glucose,
+borderColor:"purple",
+tension:0.4
+}]
+}
 
 })
 
-})

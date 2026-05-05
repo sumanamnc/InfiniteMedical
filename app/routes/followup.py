@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.db.session import SessionLocal
-from app.models.followup import FollowUp
+from app.models.followup import FollowUpTemplate
 
 router = APIRouter()
 
@@ -15,38 +15,17 @@ def get_db():
         db.close()
 
 
-# ✅ GET ALL FOLLOW-UPS
-@router.get("/followups")
-def get_all_followups(db: Session = Depends(get_db)):
-    followups = db.query(FollowUp).all()
+# ✅ GET ALL FOLLOW-UP TEMPLATES
+@router.get("/followup-templates")
+def get_all_followup_templates(db: Session = Depends(get_db)):
+    followups = db.query(FollowUpTemplate).all()
 
     return [
         {
             "id": f.id,
-            "patient_id": f.patient_id,
-            "appointment_id": f.appointment_id,
-            "followup_date": f.followup_date,
-            "status": f.status,
-            "reminder_count": f.reminder_count,
-            "message": f.message
-        }
-        for f in followups
-    ]
-
-
-# ✅ GET FOLLOW-UPS BY PATIENT
-@router.get("/followups/patient/{patient_id}")
-def get_patient_followups(patient_id: int, db: Session = Depends(get_db)):
-    followups = db.query(FollowUp).filter(
-        FollowUp.patient_id == patient_id
-    ).all()
-
-    return [
-        {
-            "id": f.id,
-            "followup_date": f.followup_date,
-            "status": f.status,
-            "reminder_count": f.reminder_count,
+            "name": f.name,
+            "condition": f.condition,
+            "days_after": f.days_after,
             "message": f.message
         }
         for f in followups

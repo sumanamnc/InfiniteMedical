@@ -1,22 +1,56 @@
+from fastapi import APIRouter, Depends
+from sqlalchemy.orm import Session
+from sqlalchemy import text
+from app.db.deps import get_db
+
+router = APIRouter()
+
+# -----------------------------
+# Risk Score Progression
+# -----------------------------
+@router.get("/patient/{patient_id}/risk-scores")
+def get_risk_scores(patient_id: int, db: Session = Depends(get_db)):
+
+    query = text("""
+        SELECT record_date, risk_score
+        FROM patient_risk_scores
+        WHERE patient_id = :patient_id
+        ORDER BY record_date
+    """)
+
+    result = db.execute(query, {"patient_id": patient_id}).fetchall()
+
+    data = []
+    for row in result:
+        data.append({
+            "date": row.record_date.strftime("%Y-%m-%d"),
+            "score": row.risk_score
+        })
+
+    return data
 
 
-from app.services.risk_service import generate_daily_risk
+# -----------------------------
+# Appointment Timeline
+# -----------------------------
+@router.get("/patient/{patient_id}/appointments")
+def get_appointments(patient_id: int, db: Session = Depends(get_db)):
 
+    query = text("""
+        SELECT appointment_date, status, notes
+        FROM patient_appointments
+        WHERE patient_id = :patient_id
+        ORDER BY appointment_date
+    """)
 
-@router.get("/generate-risk")
-def generate_risk():
-    return generate_daily_risk()
+    result = db.execute(query, {"patient_id": patient_id}).fetchall()
 
-# IN SQL
+    appointments = []
+    for row in result:
+        appointments.append({
+            "date": row.appointment_date.strftime("%Y-%m-%d"),
+            "status": row.status,
+            "notes": row.notes
+        })
 
-# CREATE TABLE risk_scores (
-#     id SERIAL PRIMARY KEY,
-#     patient_id INTEGER,
-#     score FLOAT,
-#     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-# );
-
-# Score	Risk
-# 0–30	Low
-# 30–70	Medium
-# 70–100	High
+    return appointments

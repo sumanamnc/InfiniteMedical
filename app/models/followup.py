@@ -1,3 +1,4 @@
+# app/models/followup.py
 
 from sqlalchemy import Column, Integer, String
 from app.db.base import Base
@@ -10,4 +11,3 @@ class FollowUpTemplate(Base):
     condition = Column(String)
     days_after = Column(Integer)
     message = Column(String)
-

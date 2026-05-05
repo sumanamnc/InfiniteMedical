@@ -16,5 +16,5 @@ def start_scheduler():
             seconds=10   # 🔥 FAST TESTING
         )
 
-        scheduler.start()
+        #scheduler.start()
         print("✅ Scheduler started")

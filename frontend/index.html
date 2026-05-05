@@ -1,117 +1,55 @@
 <!DOCTYPE html>
+
 <html>
-
 <head>
-    <title>Doctor Analytics Dashboard</title>
+<title>Patient Health Dashboard</title>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <style>
-        body {
-            font-family: Arial;
-            margin: 40px;
-        }
+<style>
 
-        h1 {
-            margin-bottom: 30px;
-        }
+body{
 
-        .metric {
-            margin-bottom: 10px;
-            font-size: 18px;
-        }
+font-family: Arial;
 
-        .chart-container {
-            width: 600px;
-            margin-top: 20px;
-        }
+margin:40px;
 
-        ul {
-            margin-top: 10px;
-        }
-    </style>
+}
+
+
+
+.chart-container{
+
+width:600px;
+
+margin-bottom:40px;
+
+}
+
+
 </head>
 
 <body>
 
-<h1>Doctor Analytics Dashboard</h1>
-
-<div class="metric">
-    Patient Load Today: <span id="patientLoad">--</span>
-</div>
-
-<div class="metric">
-    No-show Rate: <span id="noShowRate">--</span>%
-</div>
-
-<div class="metric">
-    Average Visit Duration: <span id="avgDuration">--</span> mins
-</div>
-
-<h3>Outcome Trends</h3>
+<h1>Patient Health Trends</h1>
 
 <div class="chart-container">
-    <canvas id="outcomeChart"></canvas>
+<h3>Weight Trend</h3>
+<canvas id="weightChart"></canvas>
 </div>
 
-<h3>Today's Schedule</h3>
+<div class="chart-container">
+<h3>Blood Pressure Trend</h3>
+<canvas id="bpChart"></canvas>
+</div>
 
-<ul id="schedule"></ul>
+<div class="chart-container">
+<h3>Glucose Lab Results</h3>
+<canvas id="labChart"></canvas>
+</div>
 
-<script>
-
-// Load Metrics
-function loadMetrics() {
-    document.getElementById("patientLoad").innerText = "28";
-    document.getElementById("noShowRate").innerText = "10";
-    document.getElementById("avgDuration").innerText = "20";
-}
-
-// Load Chart
-function loadChart() {
-    const ctx = document.getElementById("outcomeChart").getContext("2d");
-
-    new Chart(ctx, {
-        type: "line",
-        data: {
-            labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
-            datasets: [{
-                label: "Recovery %",
-                data: [70, 75, 80, 78, 85],
-                borderWidth: 2,
-                fill: false
-            }]
-        },
-        options: {
-            responsive: true
-        }
-    });
-}
-
-// Load Schedule
-function loadSchedule() {
-    const data = [
-        "10:00 AM - Patient A",
-        "11:30 AM - Patient B",
-        "1:00 PM - Patient C",
-        "3:00 PM - Patient D"
-    ];
-
-    const list = document.getElementById("schedule");
-
-    data.forEach(item => {
-        const li = document.createElement("li");
-        li.innerText = item;
-        list.appendChild(li);
-    });
-}
-
-// Initialize Dashboard
-loadMetrics();
-loadChart();
-loadSchedule();
-
-</script>
+<script src="charts.js"></script>
 
 </body>
 </html>
+
